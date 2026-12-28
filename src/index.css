@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-night text-[#F4F6FF] font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-[#7DD3FC]/30 text-white;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .focusable {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-night;
+  }
+}
+
+/* Starfield */
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 25px 35px, rgba(244, 246, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 145px 80px, rgba(244, 246, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 60px 160px, rgba(167, 139, 250, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 190px 130px, rgba(125, 211, 252, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 110px 20px, rgba(244, 246, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 220px 190px, rgba(244, 246, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 80px 100px, rgba(244, 246, 255, 0.7) 50%, transparent 51%);
+  background-size: 240px 220px;
+  animation: twinkle 8s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Planets */
+.planet {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 30%, #2A3560 0%, #1A2344 45%, #0B1128 78%);
+  box-shadow:
+    inset -14px -10px 30px rgba(5, 8, 22, 0.9),
+    0 0 30px rgba(125, 211, 252, 0.18),
+    -8px 0 24px rgba(167, 139, 250, 0.14);
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.animate-scan {
+  animation: scan-sweep 1.6s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
